@@ -1,5 +1,5 @@
 import { Inject } from '@nestjs/common';
-import { LoggerService } from 'draft/src/0-common/logger/logger.service';
+import { LoggerService } from 'src/logger/logger.service';
 
 export const Log = () => {
   const logInjection = Inject(LoggerService);

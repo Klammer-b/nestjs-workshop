@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { LoggerService } from 'draft/src/0-common/logger/logger.service';
-import { AbstractListener } from 'draft/src/2-service-locator/listener/listeners/abstract.listener';
+import { AbstractListener } from 'src/2-service-locator/listener/listeners/abstract.listener';
+import { LoggerService } from 'src/logger/logger.service';
 
 @Injectable()
 export class KisKisListener extends AbstractListener {
