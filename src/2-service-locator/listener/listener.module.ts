@@ -7,7 +7,9 @@ import { ListenerService } from './listener.service';
 @Module({})
 export class ListenerModule {
   static register(options: ListenerModuleOptions) {
-    const optionProviders = options.listeners.map(({ listener }) => listener);
+    const optionProviders = options.listeners
+      .filter(({ isExternal }) => !isExternal)
+      .map(({ listener }) => listener);
 
     return {
       module: ListenerModule,

@@ -6,17 +6,21 @@ import { ListenerModule } from './2-service-locator/listener/listener.module';
 import { SuccessListener } from './2-service-locator/listener/listeners/success.listener';
 import { WarningListener } from './2-service-locator/listener/listeners/warning.listener';
 import { Warning2Listener } from './2-service-locator/listener/listeners/warning2.listener';
+import { KisKisListener } from './2-service-locator/cats/listeners/kis-kis.listener';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { CatsModule } from './2-service-locator/cats/cats.module';
 
 @Module({
   imports: [
     EventEmitterModule.forRoot(),
     ProviderTypesModule,
+    CatsModule,
     ListenerModule.register({
       listeners: [
         { event: 'success', listener: SuccessListener },
         { event: 'warning', listener: WarningListener },
         { event: 'warning', listener: Warning2Listener },
+        { event: 'kis-kis', listener: KisKisListener, isExternal: true },
       ],
     }),
   ],

@@ -16,7 +16,7 @@ export class ListenerService {
 
   onModuleInit() {
     this.moduleOptions.listeners.forEach(({ event, listener }) => {
-      const listenerProvider = this.moduleRef.get(listener);
+      const listenerProvider = this.moduleRef.get(listener, { strict: false });
       this.eventEmitter.on(
         event,
         listenerProvider.handle.bind(listenerProvider),
