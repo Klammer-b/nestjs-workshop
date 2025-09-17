@@ -1,12 +1,11 @@
-import { forwardRef, Inject, Injectable } from '@nestjs/common';
-import { FirstService } from '../first/first.service';
+import { Injectable } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 
 @Injectable()
 export class SecondService {
-  constructor(
-    // @Inject(forwardRef(() => FirstService))
-    // private firstService: FirstService,
-    private eventEmitter: EventEmitter2,
-  ) {}
+  constructor(private eventEmitter: EventEmitter2) {}
+
+  emitSecondBusinessEvent(payload) {
+    this.eventEmitter.emit('second-business-event', payload);
+  }
 }

@@ -1,12 +1,12 @@
-import { forwardRef, Inject, Injectable, Logger } from '@nestjs/common';
-import { SecondService } from '../second/second.service';
+import { Injectable, Logger } from '@nestjs/common';
 
 @Injectable()
 export class FirstService {
   private readonly logger = new Logger(FirstService.name);
 
-  constructor(
-    @Inject(forwardRef(() => SecondService))
-    private secondService: SecondService,
-  ) {}
+  constructor() {}
+
+  handleSecondBusinessEvent(payload) {
+    this.logger.log('Second business event received', payload);
+  }
 }
