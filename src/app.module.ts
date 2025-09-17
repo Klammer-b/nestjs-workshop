@@ -10,6 +10,8 @@ import { KisKisListener } from './2-service-locator/cats/listeners/kis-kis.liste
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { CatsModule } from './2-service-locator/cats/cats.module';
 import { AdvancedDecoratorModule } from './3-decorator-with-di/advanced-decorator.module';
+import { SecondModule } from './4-circular-dependencies/second/second.module';
+import { FirstModule } from './4-circular-dependencies/first/first.module';
 
 @Module({
   imports: [
@@ -17,6 +19,8 @@ import { AdvancedDecoratorModule } from './3-decorator-with-di/advanced-decorato
     ProviderTypesModule,
     CatsModule,
     AdvancedDecoratorModule,
+    FirstModule,
+    SecondModule,
     ListenerModule.register({
       listeners: [
         { event: 'success', listener: SuccessListener },
