@@ -9,12 +9,14 @@ import { Warning2Listener } from './2-service-locator/listener/listeners/warning
 import { KisKisListener } from './2-service-locator/cats/listeners/kis-kis.listener';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { CatsModule } from './2-service-locator/cats/cats.module';
+import { AdvancedDecoratorModule } from './3-decorator-with-di/advanced-decorator.module';
 
 @Module({
   imports: [
     EventEmitterModule.forRoot(),
     ProviderTypesModule,
     CatsModule,
+    AdvancedDecoratorModule,
     ListenerModule.register({
       listeners: [
         { event: 'success', listener: SuccessListener },
