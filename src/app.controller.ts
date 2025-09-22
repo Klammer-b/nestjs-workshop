@@ -1,12 +1,13 @@
-import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
+import { Body, Controller, Post } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  constructor(private eventEmitter: EventEmitter2) {}
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @Post('emit')
+  emit(@Body() body: { event: string; payload: unknown }) {
+    this.eventEmitter.emit(body.event, body.payload);
+    return { success: true };
   }
 }
